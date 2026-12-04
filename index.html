@@ -19,7 +19,6 @@
     <nav>
       <a href="#home">Home</a>
       <a href="#ahadees">Ahadees</a>
-      <a href="#admin">Admin</a>
     </nav>
   </header>
 
@@ -51,37 +50,10 @@
       <p class="result-count" id="resultCount" aria-live="polite"></p>
       <div class="hadith-list" id="hadithList"></div>
     </section>
-
-    <!-- Admin -->
-    <section id="admin" class="admin-section">
-      <h2 class="shimmer">Admin Control Panel</h2>
-      <div id="loginBox" class="card">
-        <input type="text" id="adminId" placeholder="Admin ID" autocomplete="username" />
-        <input type="password" id="adminPass" placeholder="Password" autocomplete="current-password" />
-        <button id="loginBtn" class="ctrl-btn">Sign in</button>
-        <p id="loginMsg" class="msg"></p>
-      </div>
-
-      <div id="adminPanel" class="card hidden">
-        <h3>Add a Hadith</h3>
-        <form id="addForm" class="add-form">
-          <input type="text" id="newCollection" placeholder="Collection (e.g. Sahih al-Bukhari)" required />
-          <input type="text" id="newBook" placeholder="Book / chapter" />
-          <input type="text" id="newNarrator" placeholder="Narrator (e.g. Abu Hurairah RA)" required />
-          <textarea id="newArabic" rows="3" placeholder="Arabic text" lang="ar" dir="rtl"></textarea>
-          <textarea id="newEnglish" rows="3" placeholder="English translation" required></textarea>
-          <input type="text" id="newTopic" placeholder="Topic tags (comma separated)" />
-          <button type="submit" class="ctrl-btn">Save Hadith</button>
-          <p id="addMsg" class="msg"></p>
-        </form>
-        <p class="hint">Hadiths you add are saved in this browser only (localStorage).</p>
-        <button id="logoutBtn" class="ctrl-btn">Sign out</button>
-      </div>
-    </section>
   </main>
 
   <footer>
-    <p>&copy; Terbiyah Academy · <a href="#admin">Admin</a></p>
+    <p>&copy; Terbiyah Academy</p>
   </footer>
 
   <script src="js/data.js"></script>
