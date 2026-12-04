@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Terbiyah Academy</title>
+  <meta name="description" content="Terbiyah Academy - Islamic Ahadees library with authentic Hadith collections, search and daily reflection." />
+  <title>Terbiyah Academy | Islamic Ahadees</title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -17,7 +18,7 @@
     </a>
     <nav>
       <a href="#home">Home</a>
-      <a href="#slideshow">Showcase</a>
+      <a href="#ahadees">Ahadees</a>
       <a href="#admin">Admin</a>
     </nav>
   </header>
@@ -28,25 +29,30 @@
       <div class="logo-3d hero-logo" id="heroLogo">
         <div class="logo-face crest">T</div>
       </div>
-      <h1 class="shimmer">Terbiyah Academy</h1>
-      <p>Learn, reflect and grow with curated Hadith collections.</p>
+      <p class="arabic-title" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+      <h1 class="shimmer">Islamic Ahadees Library</h1>
+      <p>Learn, reflect and grow with the sayings and actions of the Prophet Muhammad ﷺ.</p>
+
+      <!-- Hadith of the Day -->
+      <div class="card daily-card" id="dailyCard" aria-live="polite"></div>
     </section>
 
-    <!-- 3D slideshow -->
-    <section id="slideshow" class="slideshow-section">
-      <h2 class="shimmer">Featured Collections</h2>
-      <div class="slider" id="slider">
-        <div class="slides" id="slides"></div>
-        <button class="nav-btn prev" id="prevBtn" aria-label="Previous slide">&#10094;</button>
-        <button class="nav-btn next" id="nextBtn" aria-label="Next slide">&#10095;</button>
+    <!-- Ahadees browser -->
+    <section id="ahadees" class="ahadees-section">
+      <h2 class="shimmer">Browse Ahadees</h2>
+
+      <div class="toolbar">
+        <input type="search" id="searchInput" placeholder="Search text, narrator or topic..." aria-label="Search Ahadees" />
+        <select id="collectionFilter" aria-label="Filter by collection">
+          <option value="all">All collections</option>
+        </select>
       </div>
-      <div class="slider-controls">
-        <button id="playPause" class="ctrl-btn">Pause</button>
-        <div class="dots" id="dots"></div>
-      </div>
+
+      <p class="result-count" id="resultCount" aria-live="polite"></p>
+      <div class="hadith-list" id="hadithList"></div>
     </section>
 
-    <!-- Admin (client-side preview only) -->
+    <!-- Admin -->
     <section id="admin" class="admin-section">
       <h2 class="shimmer">Admin Control Panel</h2>
       <div id="loginBox" class="card">
@@ -55,8 +61,20 @@
         <button id="loginBtn" class="ctrl-btn">Sign in</button>
         <p id="loginMsg" class="msg"></p>
       </div>
+
       <div id="adminPanel" class="card hidden">
-        <p>Welcome, Admin. Corpus management tools will appear here.</p>
+        <h3>Add a Hadith</h3>
+        <form id="addForm" class="add-form">
+          <input type="text" id="newCollection" placeholder="Collection (e.g. Sahih al-Bukhari)" required />
+          <input type="text" id="newBook" placeholder="Book / chapter" />
+          <input type="text" id="newNarrator" placeholder="Narrator (e.g. Abu Hurairah RA)" required />
+          <textarea id="newArabic" rows="3" placeholder="Arabic text" lang="ar" dir="rtl"></textarea>
+          <textarea id="newEnglish" rows="3" placeholder="English translation" required></textarea>
+          <input type="text" id="newTopic" placeholder="Topic tags (comma separated)" />
+          <button type="submit" class="ctrl-btn">Save Hadith</button>
+          <p id="addMsg" class="msg"></p>
+        </form>
+        <p class="hint">Hadiths you add are saved in this browser only (localStorage).</p>
         <button id="logoutBtn" class="ctrl-btn">Sign out</button>
       </div>
     </section>
@@ -66,6 +84,7 @@
     <p>&copy; Terbiyah Academy · <a href="#admin">Admin</a></p>
   </footer>
 
+  <script src="js/data.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
