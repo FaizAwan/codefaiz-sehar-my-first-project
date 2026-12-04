@@ -62,49 +62,72 @@
   show(0);
   start();
 
-  // ---- Admin login (client-side preview only) ----
-  // Admin ID and password are both set to 3366408.
-  // NOTE: This check runs in the browser, so the values are visible in the source.
-  // Real protection requires a server-side check (Node/Express or PHP).
-  const ADMIN_ID = "3366408";
-  const ADMIN_PASSWORD = "3366408";
-
+  // ---- Admin login (checked on the server via /api/login) ----
+  const loginBox = document.getElementById("loginBox");
+  const adminPanel = document.getElementById("adminPanel");
   const loginBtn = document.getElementById("loginBtn");
   const logoutBtn = document.getElementById("logoutBtn");
   const loginMsg = document.getElementById("loginMsg");
-  const loginBox = document.getElementById("loginBox");
-  const adminPanel = document.getElementById("adminPanel");
-  const adminIdInput = document.getElementById("adminId");
-  const adminPassInput = document.getElementById("adminPass");
 
-  function checkCredentials(id, password) {
-    return id === ADMIN_ID && password === ADMIN_PASSWORD;
+  // Session token is kept in memory only (not localStorage), so it clears on reload.
+  let sessionToken = null;
+
+  function showPanel(loggedIn) {
+    loginBox.classList.toggle("hidden", loggedIn);
+    adminPanel.classList.toggle("hidden", !loggedIn);
   }
 
-  loginBtn.addEventListener("click", () => {
-    const id = adminIdInput.value.trim();
-    const password = adminPassInput.value.trim();
-
-    if (checkCredentials(id, password)) {
-      loginMsg.textContent = "";
-      loginBox.classList.add("hidden");
-      adminPanel.classList.remove("hidden");
-      adminPassInput.value = "";
-    } else {
-      loginMsg.textContent = "Invalid Admin ID or password.";
-    }
-  });
-
-  // Allow pressing Enter in the password field to sign in
-  adminPassInput.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") loginBtn.click();
-  });
-
-  logoutBtn.addEventListener("click", () => {
-    adminPanel.classList.add("hidden");
-    loginBox.classList.remove("hidden");
-    adminIdInput.value = "";
-    adminPassInput.value = "";
+  async function login() {
+    const id = document.getElementById("adminId").value.trim();
+    const password = document.getElementById("adminPass").value;
     loginMsg.textContent = "";
+
+    if (!id || !password) {
+      loginMsg.textContent = "Please enter your Admin ID and password.";
+      return;
+    }
+
+    loginBtn.disabled = true;
+    try {
+      const res = await fetch("api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, password })
+      });
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        loginMsg.textContent = data.error || "Login failed. Please try again.";
+        return;
+      }
+
+      sessionToken = data.token;
+      document.getElementById("adminPass").value = "";
+      showPanel(true);
+    } catch (err) {
+      loginMsg.textContent = "Cannot reach the server. Run 'npm start' and open http://localhost:3000.";
+    } finally {
+      loginBtn.disabled = false;
+    }
+  }
+
+  async function logout() {
+    try {
+      await fetch("api/logout", {
+        method: "POST",
+        headers: { Authorization: "Bearer " + sessionToken }
+      });
+    } catch (err) {
+      // Ignore network errors on logout; the token is cleared locally anyway.
+    }
+    sessionToken = null;
+    document.getElementById("adminPass").value = "";
+    showPanel(false);
+  }
+
+  loginBtn.addEventListener("click", login);
+  logoutBtn.addEventListener("click", logout);
+  document.getElementById("adminPass").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") login();
   });
 })();
