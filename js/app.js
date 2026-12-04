@@ -63,29 +63,48 @@
   start();
 
   // ---- Admin login (client-side preview only) ----
-  // NOTE: Real credential checks must happen on a server. This is a demo gate.
+  // Admin ID and password are both set to 3366408.
+  // NOTE: This check runs in the browser, so the values are visible in the source.
+  // Real protection requires a server-side check (Node/Express or PHP).
   const ADMIN_ID = "3366408";
-  const ADMIN_PASS = "3366408";
+  const ADMIN_PASSWORD = "3366408";
 
   const loginBtn = document.getElementById("loginBtn");
   const logoutBtn = document.getElementById("logoutBtn");
   const loginMsg = document.getElementById("loginMsg");
+  const loginBox = document.getElementById("loginBox");
+  const adminPanel = document.getElementById("adminPanel");
+  const adminIdInput = document.getElementById("adminId");
+  const adminPassInput = document.getElementById("adminPass");
+
+  function checkCredentials(id, password) {
+    return id === ADMIN_ID && password === ADMIN_PASSWORD;
+  }
 
   loginBtn.addEventListener("click", () => {
-    const id = document.getElementById("adminId").value.trim();
-    const pass = document.getElementById("adminPass").value;
-    if (id === ADMIN_ID && pass === ADMIN_PASS) {
+    const id = adminIdInput.value.trim();
+    const password = adminPassInput.value.trim();
+
+    if (checkCredentials(id, password)) {
       loginMsg.textContent = "";
-      document.getElementById("loginBox").classList.add("hidden");
-      document.getElementById("adminPanel").classList.remove("hidden");
+      loginBox.classList.add("hidden");
+      adminPanel.classList.remove("hidden");
+      adminPassInput.value = "";
     } else {
       loginMsg.textContent = "Invalid Admin ID or password.";
     }
   });
 
+  // Allow pressing Enter in the password field to sign in
+  adminPassInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") loginBtn.click();
+  });
+
   logoutBtn.addEventListener("click", () => {
-    document.getElementById("adminPanel").classList.add("hidden");
-    document.getElementById("loginBox").classList.remove("hidden");
-    document.getElementById("adminPass").value = "";
+    adminPanel.classList.add("hidden");
+    loginBox.classList.remove("hidden");
+    adminIdInput.value = "";
+    adminPassInput.value = "";
+    loginMsg.textContent = "";
   });
 })();
